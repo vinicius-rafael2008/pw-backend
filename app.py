@@ -1,18 +1,17 @@
-from flask import Flask, render_template
+from flask import Flask,render_template
 
-app = Flask(__name__)
+app=Flask(__name__)
 
-@app.route("/produtos")
-def produtos():
-    catalogo =[
-
-        {"nome": "teclado mecãnico", "preco": 250.00, "disponivel":True}
-        {"nome": "Mouse gamer","preco": 120.50, "disponivel":True},
-        {"nome": "Monitor 24/","preco": 890.00, "disponivel": True},
-        {"nome": "headset USB", "preco":180.00, "disponivel": False}
+@app.route("/notas")
+def notas():
+    boletim =[
+        {"estudante": "Ana","nota1": 8.5,"nota2": 9.0},
+        {"estudante": "bruno", "nota1": 5.0, "nota2":6.0},
+        {"estudante":"carlos", "nota1": 3.5,"nota2": 4.0},
+        {"estudante": "diana", "nota1": 7.0,"nota2":}
 
     ]
-    return render_template("produtos.html", catalogo=catalogo)
+    return render_template("notas.html", boletim=boletim)
 
 if __name__ == "__main__":
     app.run(debug=True)
