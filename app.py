@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for
 import database as db
 
-app = Flask(_name_)
+app = Flask(__name__)
+
 
 @app.route("/")
 def index():
@@ -12,7 +13,12 @@ def index():
     else:
         games = db.listar_todos()
 
-    return render_template("index.html", games=games, termo=termo)
+    return render_template(
+        "index.html",
+        games=games,
+        termo=termo
+    )
+
 
 @app.route("/cadastro", methods=["GET", "POST"])
 def cadastro():
@@ -28,5 +34,6 @@ def cadastro():
 
     return render_template("cadastro.html")
 
-if _name_ == "_main_":
+
+if __name__ == "__main__":
     app.run(debug=True)
